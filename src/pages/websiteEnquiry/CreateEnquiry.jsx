@@ -122,7 +122,7 @@ const CreateEnquiry = () => {
         enquiry_source_other: "",
         enquiry_dob: "",
         enquiry_employee_name: "",
-        enquiry_campaign: "",
+        enquiry_campaign: web.utm_campaign || "",
       });
     });
   }, [id]);
