@@ -3,7 +3,12 @@ import Layout from "../../layout/Layout";
 import MUIDataTable from "mui-datatables";
 import axios from "axios";
 import BASE_URL from "../../base/BaseUrl";
-import { Link, useNavigate, useLocation, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+  useLocation,
+  useSearchParams,
+} from "react-router-dom";
 import { ContextPanel } from "../../utils/ContextPanel";
 import { MdEdit } from "react-icons/md";
 import { Email, GroupAdd, Visibility, WhatsApp } from "@mui/icons-material";
@@ -29,7 +34,7 @@ const ClassList = () => {
   const [classListData, setClassListData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [classDate, setClassDate] = useState(
-    localStorage.getItem("class_date_filter") || ""
+    localStorage.getItem("class_date_filter") || "",
   );
   const { isPanelUp } = useContext(ContextPanel);
   const navigate = useNavigate();
@@ -52,7 +57,7 @@ const ClassList = () => {
         params.set("page", "0");
         return params;
       },
-      { replace: true }
+      { replace: true },
     );
   };
 
@@ -63,7 +68,7 @@ const ClassList = () => {
         params.set("page", currentPage.toString());
         return params;
       },
-      { replace: true }
+      { replace: true },
     );
   };
 
@@ -82,7 +87,7 @@ const ClassList = () => {
             headers: {
               Authorization: `Bearer ${token}`,
             },
-          }
+          },
         );
 
         const res = response.data?.class;
@@ -113,6 +118,24 @@ const ClassList = () => {
     e.preventDefault();
     axios({
       url: BASE_URL + "/api/panel-update-class-status/" + value,
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    }).then((res) => {
+      if (res.status == 200) {
+        toast.success("Data Update Sucessfully");
+        setShouldRefetch(true);
+      } else {
+        toast.error("Error in Updating");
+      }
+    });
+  };
+
+  const updateCancelData = (e, value) => {
+    e.preventDefault();
+    axios({
+      url: BASE_URL + "/api/panel-update-class-cancel-status/" + value,
       method: "PUT",
       headers: {
         Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -181,7 +204,7 @@ const ClassList = () => {
         Academy of Internal Audit\n
         C-826, Vipul Plaza, Sector-81`;
       const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
-        message
+        message,
       )}`;
       window.open(whatsappLink, "_blank");
     });
@@ -268,7 +291,7 @@ const ClassList = () => {
 
           return (
             <div className="flex items-center space-x-2">
-              {status == "Inactive" && (
+              {(status == "Inactive" || status === "Cancel") && (
                 <Tooltip title="View" placement="top">
                   <ClassView
                     onClick={() =>
@@ -279,9 +302,17 @@ const ClassList = () => {
                 </Tooltip>
               )}
               {status == "Active" && (
-                <Tooltip title="Update Status" placement="top">
+                <Tooltip title="Update Status to Inactive" placement="top">
                   <ClassEdit
                     onClick={(e) => updateData(e, id)}
+                    className="h-5 w-5 cursor-pointer"
+                  />
+                </Tooltip>
+              )}
+              {status == "Active" && (
+                <Tooltip title="To Cancel the Class" placement="top">
+                  <ClassEdit
+                    onClick={(e) => updateCancelData(e, id)}
                     className="h-5 w-5 cursor-pointer"
                   />
                 </Tooltip>
@@ -316,7 +347,7 @@ const ClassList = () => {
                     className="cursor-pointer"
                     onClick={() =>
                       navigate(
-                        `/add-attendence/${id}?${searchParams.toString()}`
+                        `/add-attendence/${id}?${searchParams.toString()}`,
                       )
                     }
                   >
