@@ -45,6 +45,8 @@ const EditPersonalDetails = () => {
     enquiry_course: "",
     enquiry_email: "",
     enquiry_dob: "",
+    enquiry_country: "",
+    enquiry_city: "",
   });
   const [followup, setFollowUp] = useState([]);
   useEffect(() => {
@@ -79,7 +81,7 @@ const EditPersonalDetails = () => {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,
             },
-          }
+          },
         );
 
         setEnquiry(response.data.enquiry);
@@ -132,6 +134,8 @@ const EditPersonalDetails = () => {
       enquiry_course: enquiry.enquiry_course,
       enquiry_email: enquiry.enquiry_email,
       enquiry_dob: enquiry.enquiry_dob,
+      enquiry_city: enquiry.enquiry_city,
+      enquiry_country: enquiry.enquiry_country,
     };
     try {
       const response = await axios.put(
@@ -141,7 +145,7 @@ const EditPersonalDetails = () => {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
-        }
+        },
       );
 
       if (response.data.code == 200) {
@@ -232,14 +236,16 @@ const EditPersonalDetails = () => {
                         <strong>
                           New Followup Date :{" "}
                           {moment(enquiry.enquiry_follow_date).format(
-                            "DD-MM-YYYY"
+                            "DD-MM-YYYY",
                           )}
                         </strong>
                       </Typography>
                     </div>
                     <div className="space-y-2">
                       <Typography className="text-black">
-                        <strong>Full Name : {enquiry.enquiry_full_name}</strong>{" "}
+                        <strong>
+                          Full Name : {enquiry.enquiry_full_name}
+                        </strong>{" "}
                       </Typography>
                       <Typography className="text-black">
                         <strong>Mobile : {enquiry.enquiry_mobile}</strong>{" "}
@@ -248,7 +254,9 @@ const EditPersonalDetails = () => {
                         <strong>Email : {enquiry.enquiry_email}</strong>
                       </Typography>
                       <Typography className="text-black">
-                        <strong>Category : {enquiry.enquiry_category}</strong>{" "}
+                        <strong>
+                          Category : {enquiry.enquiry_category}
+                        </strong>{" "}
                       </Typography>
                       <Typography className="text-black">
                         <strong>
@@ -320,17 +328,22 @@ const EditPersonalDetails = () => {
                       onChange={(e) => onInputChange(e)}
                     />
                   </div>
-                  <div>
+                </div>
+                <div className="grid grid-cols-2 gap-3 mt-4">
+                  <div className="min-w-0">
                     <Input
                       type="date"
                       label="DOB"
                       name="enquiry_dob"
                       value={enquiry.enquiry_dob}
                       onChange={(e) => onInputChange(e)}
+                      containerProps={{
+                        className: "!min-w-0 w-full",
+                      }}
                     />
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <Fields
                       required={true}
                       title="Course"
@@ -340,10 +353,40 @@ const EditPersonalDetails = () => {
                       value={enquiry.enquiry_course}
                       onChange={(e) => onInputChange(e)}
                       options={course}
+                      containerProps={{
+                        className: "!min-w-0 w-full",
+                      }}
                     />
                   </div>
                 </div>
-
+                <div className="grid grid-cols-2 gap-3 mt-4">
+                  <div className="min-w-0">
+                    <Input
+                      required
+                      label="City"
+                      type="text"
+                      name="enquiry_city"
+                      value={enquiry.enquiry_city}
+                      onChange={(e) => onInputChange(e)}
+                      containerProps={{
+                        className: "!min-w-0 w-full",
+                      }}
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <Input
+                      required
+                      label="Country"
+                      type="text"
+                      name="enquiry_country"
+                      value={enquiry.enquiry_country}
+                      onChange={(e) => onInputChange(e)}
+                      containerProps={{
+                        className: "!min-w-0 w-full",
+                      }}
+                    />
+                  </div>
+                </div>
                 <div className="mt-4 text-center">
                   <button onClick={onSubmit} className={ButtonCreate}>
                     {isButtonDisabled ? "Updating..." : "Update"}
@@ -379,7 +422,7 @@ const EditPersonalDetails = () => {
                                 {dataSumm.follow_up_date == null
                                   ? ""
                                   : moment(dataSumm.follow_up_date).format(
-                                      "DD-MM-YYYY"
+                                      "DD-MM-YYYY",
                                     )}
                               </span>
                             </div>
@@ -390,7 +433,7 @@ const EditPersonalDetails = () => {
                                 {dataSumm.follow_up_next_date == null
                                   ? ""
                                   : moment(dataSumm.follow_up_next_date).format(
-                                      "DD-MM-YYYY"
+                                      "DD-MM-YYYY",
                                     )}
                               </span>
                             </div>
